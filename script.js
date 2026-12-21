@@ -19,8 +19,13 @@ const appError = byId('app-error');
 // CHRISTMAS MP3 PLAYER
 // ======================================
 
-const backgroundMusic = new Audio('./audio/christmas.mp3');
+const backgroundMusic = new Audio(
+  'https://res.cloudinary.com/mmmnyx2t/video/upload/v1797825554/christmas.mp3'
+);
 
+backgroundMusic.loop = true;
+backgroundMusic.volume = 0.45;
+backgroundMusic.preload = 'auto';
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.45;
 backgroundMusic.preload = 'auto';
