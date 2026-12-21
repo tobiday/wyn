@@ -19,6 +19,7 @@ const appError = byId('app-error');
 // CHRISTMAS MP3 PLAYER
 // ======================================
 
+// CHRISTMAS MUSIC - CLOUDINARY
 const backgroundMusic = new Audio(
   'https://res.cloudinary.com/mmmnyx2t/video/upload/v1797825554/christmas.mp3'
 );
@@ -26,9 +27,16 @@ const backgroundMusic = new Audio(
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.45;
 backgroundMusic.preload = 'auto';
-backgroundMusic.loop = true;
-backgroundMusic.volume = 0.45;
-backgroundMusic.preload = 'auto';
+backgroundMusic.addEventListener('error', () => {
+  console.error(
+    'Không thể phát nhạc:',
+    backgroundMusic.error
+  );
+});
+
+backgroundMusic.addEventListener('canplay', () => {
+  console.log('Christmas music is ready!');
+});
 
 // Khởi tạo hệ thống hiệu ứng âm thanh
 const audio = new ChristmasAudio();
